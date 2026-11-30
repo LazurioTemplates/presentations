@@ -5,6 +5,8 @@ The release version (semver) is independent of the app generation
 
 ## Unreleased
 
+## 0.5.0 — 2026-11-30
+
 ### For whoever runs it
 
 - The stack profile release `app@2027.04`: `@lazurio/module-kit` v0.7.0

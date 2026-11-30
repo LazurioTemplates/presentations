@@ -5,6 +5,16 @@ The release version (semver) is independent of the app generation
 
 ## Unreleased
 
+### For whoever runs it
+
+- The stack profile release `app@2027.04`: `@lazurio/module-kit` v0.7.0
+  instead of v0.6.0, which adds the DEV frame. `app/v1/bunfig.toml` registers
+  `bunDevFramePlugin` (`app/v1/src/dev-frame.ts`) for the page Bun bundles in a
+  development run, so a run an agent starts from a worktree with
+  `LAZURIO_RUNTIME_SHELL_SCRIPT` wears Lazurio's blue DEV frame
+  (`<lazurio-buddy version="dev">`); STAGING, production and the build get
+  nothing. Nothing else changes.
+
 ## 0.4.0 — 2026-11-24
 
 ### For whoever runs it

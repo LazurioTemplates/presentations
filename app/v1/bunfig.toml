@@ -1,0 +1,7 @@
+# The DEV frame (@lazurio/module-kit v0.7.0, stack profile release 2027.04):
+# the development run bundles the page with Bun's HTML import, and this plugin
+# adds Lazurio's shell and <lazurio-buddy version="dev"> only when
+# LAZURIO_RUNTIME_SHELL_SCRIPT is set. The build (Vite) and the built version
+# do not pass through it.
+[serve.static]
+plugins = ["./src/dev-frame.ts"]

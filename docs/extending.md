@@ -5,10 +5,18 @@ unplanned migrations. Only two kinds of stack change exist: a **profile
 release** (tool versions inside one generation) and a **generation change**
 (the data layer). Everything else stays within the pinned stack.
 
-This release follows the stack profile `app@2027.02`
+This release follows the stack profile `app@2027.04`
 ([Lazurio stack profiles](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app)):
 Bun 1.4.4, TypeScript 7.0.2, Biome 2.6.4, Vite 8.3.5, React 19.3.1 and
-`@lazurio/module-kit` v0.6.0.
+`@lazurio/module-kit` v0.7.0.
+
+Release 2027.04 adds the DEV frame of `@lazurio/module-kit` v0.7.0:
+`app/v1/bunfig.toml` registers `app/v1/src/dev-frame.ts` (`bunDevFramePlugin`) for
+the page Bun bundles in a development run. Only a run started with
+`LAZURIO_RUNTIME_SHELL_SCRIPT`, an agent's DEV run from a worktree, gets
+Lazurio's shell and `<lazurio-buddy version="dev">`; Lazurio removes the
+variable from every run it starts, so STAGING, production and the build in
+`dist/` get nothing.
 
 ## Within generation v1
 
@@ -308,4 +316,4 @@ then adapt `app/v1/src/deck/theme.ts` in the same pull request.
 ## Releasing the template
 
 See [release.md](release.md). The registry checks that this file names the
-stack profile `app@2027.02`.
+stack profile `app@2027.04`.

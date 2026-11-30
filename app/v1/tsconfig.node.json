@@ -22,6 +22,7 @@
   "include": [
     "vite.config.ts",
     "src/server.ts",
+    "src/dev-frame.ts",
     "src/prepared.ts",
     "src/paths.ts",
     "src/model.ts",

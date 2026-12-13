@@ -58,6 +58,9 @@ describe("template contract", () => {
     expect(guide).not.toContain("lazurio module setup");
     expect(guide).toContain("lazurio module readiness <absolute path to the module> --json");
     expect(guide).toContain("lazurio module start <Organization>/<module> --json");
+    // module readiness came with LazurioPlatform v0.1.23; the compatibility
+    // check must not accept an older release.
+    expect(guide).toContain("LazurioPlatform v0.1.23 or newer");
   });
 
   test("exact versions, the profile's Bun, and CI on the same Bun", () => {

@@ -10,7 +10,9 @@ The release version (semver) is independent of the app generation
 - `docs/adoption.md` no longer asks for `lazurio module setup`, which
   Lazurio does not have. Activation after approval checks the merged
   module with `lazurio module readiness <absolute path> --json` (verdict
-  `ready-for-live`) and then runs `lazurio module start`. The guide also
+  `ready-for-live`) and then runs `lazurio module start`. The compatibility
+  check therefore asks for LazurioPlatform v0.1.23 or newer, the first
+  release with `module readiness` (before: v0.1.11). The guide also
   keeps the GitHub rights for the repository work apart from opening the
   App through its direct link, which follows the module's access and the
   App's roles in the Organization overview.

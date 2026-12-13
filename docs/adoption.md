@@ -52,8 +52,11 @@ Agent prepares; the person approves every merge and activation.
    entry records a digest, also compare it with the SHA-256 of the release's
    source archive.
 5. Check compatibility: the Organization's Environments run a Lazurio release
-   that knows `start_script` and `build_output` (LazurioPlatform v0.1.11 or
-   newer). Lazurio fetches the pinned Bun when it is missing.
+   that knows `start_script` and `build_output` and has
+   `lazurio module readiness`, which activation needs (section 4):
+   LazurioPlatform v0.1.23 or newer (`lazurio --version`). This release was
+   checked with v0.1.39. On an older Lazurio, stop here and have it updated
+   first. Lazurio fetches the pinned Bun when it is missing.
 6. Show the person the plan: release, target Organization, private
    repository, module slot, the Teams that get access (chosen with the person
    from the Organization's real list, `gh api orgs/<Organization>/teams --jq

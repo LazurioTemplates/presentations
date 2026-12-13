@@ -51,6 +51,18 @@ describe("template contract", () => {
     );
   });
 
+  test("the adoption guide names only commands Lazurio has", () => {
+    // Lazurio has no `module setup`; activation checks the module with
+    // `module readiness` and starts it with `module start` (docs/adoption.md).
+    const guide = read("docs/adoption.md");
+    expect(guide).not.toContain("lazurio module setup");
+    expect(guide).toContain("lazurio module readiness <absolute path to the module> --json");
+    expect(guide).toContain("lazurio module start <Organization>/<module> --json");
+    // module readiness came with LazurioPlatform v0.1.23; the compatibility
+    // check must not accept an older release.
+    expect(guide).toContain("LazurioPlatform v0.1.23 or newer");
+  });
+
   test("exact versions, the profile's Bun, and CI on the same Bun", () => {
     expect(packageJson.packageManager).toBe("bun@1.4.4");
     const versions: Record<string, string> = {

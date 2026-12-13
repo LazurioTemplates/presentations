@@ -20,9 +20,10 @@ Agent prepares; the person approves every merge and activation.
 1. Read the target Organization's `AGENTS.md` and module rules.
 2. Check live rights of the person and Agent on GitHub: creating a private
    repository in the Organization, pushing to it, and opening a pull request in
-   the Organization root (module slot). Where a right is missing, prepare a
-   precise request for the person who has it and stop that step; never switch
-   identity or widen access.
+   the Organization root (module slot). These rights cover the work on the
+   repositories only; opening the App is a separate access (section 4).
+   Where a right is missing, prepare a precise request for the person who has
+   it and stop that step; never switch identity or widen access.
 3. Check the name: the Organization manifest must not already declare the
    module, and no repository `<Organization>/<name>` may exist. Read the
    owner GitHub answers with, not only the status:
@@ -51,8 +52,11 @@ Agent prepares; the person approves every merge and activation.
    entry records a digest, also compare it with the SHA-256 of the release's
    source archive.
 5. Check compatibility: the Organization's Environments run a Lazurio release
-   that knows `start_script` and `build_output` (LazurioPlatform v0.1.11 or
-   newer). Lazurio fetches the pinned Bun when it is missing.
+   that knows `start_script` and `build_output` and has
+   `lazurio module readiness`, which activation needs (section 4):
+   LazurioPlatform v0.1.23 or newer (`lazurio --version`). This release was
+   checked with v0.1.39. On an older Lazurio, stop here and have it updated
+   first. Lazurio fetches the pinned Bun when it is missing.
 6. Show the person the plan: release, target Organization, private
    repository, module slot, the Teams that get access (chosen with the person
    from the Organization's real list, `gh api orgs/<Organization>/teams --jq
@@ -125,19 +129,36 @@ pull request for the person to review. Merge nothing yourself.
 ## 4. Activate after approval
 
 After the person merges the module PR and the slot PR in the Organization
-root, run `lazurio module setup <module-root> --root <Lazurio-root> --json`
-and `lazurio module start <Organization>/<module> --json`. From `main`
-Lazurio builds the client (`build` → `dist`) and starts the production
-server (`start`), which serves that build. Open the returned URL and check
-the library, the detail with its personal version, the Agent brief and
-presenting a deck, in the Organization's language.
-Adoption is done only when this works; a clone or a health check is not
-enough.
+root, bring the module checkout to `main` and check it without running
+anything:
 
-The last step is access: confirm or change which Teams reach the module the
-same way as for every other module of the Organization, in the Organization
-overview (Přehled Organizace) of Lazurio, and only on the person's
-instruction. The Marketplace has no access model of its own.
+```sh
+lazurio module readiness <absolute path to the module> --json
+```
+
+The verdict must be `ready-for-live`. Read the verdict, not only the exit
+status: `ready-for-trial` exits 0 too. Fix a finding in the module through a
+pull request, never around Lazurio. Then start it:
+
+```sh
+lazurio module start <Organization>/<module> --json
+```
+
+From `main` Lazurio builds the client (`build` → `dist`) and starts the
+production server (`start`), which serves that build. Open the returned URL
+and check the library, the detail with its personal version, the Agent brief
+and presenting a deck, in the Organization's language.
+Adoption is done only when this works; a clone, a readiness verdict or a
+health check is not enough.
+
+The last step is access. The GitHub rights from section 1 are for the work on
+the repositories; they are not how people open the App. The returned URL is a
+direct link to the App, and who may enter it follows the module's access and
+the App's roles in the Organization overview (Přehled Organizace) of Lazurio,
+not anyone's rights on the repository. Confirm or change them there the same
+way as for every other module of the Organization, and only on the person's
+instruction; where that needs the Organization's Admin, prepare the request.
+The Marketplace has no access model of its own.
 
 ## 5. If something fails
 

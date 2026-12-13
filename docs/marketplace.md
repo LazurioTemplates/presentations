@@ -12,8 +12,9 @@ sample offer of the invented company Example shows every slide type.
 
 Requires a Lazurio Organization, rights to create its private module
 repository and slot (or someone who has them), a Lazurio release that runs
-the built version from `main` (LazurioPlatform v0.1.11 or newer), the Bun
-version pinned in `app/v1/package.json` and an existing Agent for authoring.
+the built version from `main` and checks module readiness (LazurioPlatform
+v0.1.23 or newer), the Bun version pinned in `app/v1/package.json` and an
+existing Agent for authoring.
 The library requires no App account, API key or external paid integration.
 Agent usage and optional hosting have the user's own provider costs.
 

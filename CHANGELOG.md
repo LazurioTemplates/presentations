@@ -5,6 +5,8 @@ The release version (semver) is independent of the app generation
 
 ## Unreleased
 
+## 0.5.1 — 2026-12-30
+
 ### For whoever runs it
 
 - Bun 1.5.0 instead of 1.4.4, which has a published advisory rated high

@@ -3,7 +3,7 @@
 // `github:<owner>/<repo>#v<semver>`, and an Organization's own, private design
 // system `git+ssh://git@github.com/<owner>/<repo>.git#v<semver>`. Either way a
 // released tag, and a bun.lock that pins it to one commit, in the format Bun
-// 1.4.4 writes for that form. Never a branch, a bare commit, `file:` or a path.
+// writes for that form. Never a branch, a bare commit, `file:` or a path.
 
 const NAME = "[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?";
 const TAG = "v\\d+\\.\\d+\\.\\d+";

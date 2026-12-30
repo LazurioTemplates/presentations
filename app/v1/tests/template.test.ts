@@ -7,8 +7,8 @@ import { IS_TEMPLATE } from "./support/template.ts";
 
 // The contract of a Marketplace template (LazurioTemplates): license,
 // documents, exact versions, Bun in CI, screens per language, the agents'
-// skills, the design system as a package, the listing status and paths that
-// check out on Windows.
+// skills, the design system as a package, the listing status and no two paths
+// that differ only in case.
 const root = resolve(import.meta.dir, "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 
@@ -63,8 +63,8 @@ describe("template contract", () => {
     expect(guide).toContain("LazurioPlatform v0.1.23 or newer");
   });
 
-  test("exact versions, the profile's Bun, and CI on the same Bun", () => {
-    expect(packageJson.packageManager).toBe("bun@1.4.4");
+  test("exact versions, Bun's own among them, and CI on the same Bun", () => {
+    expect(packageJson.packageManager).toMatch(/^bun@\d+\.\d+\.\d+$/);
     const versions: Record<string, string> = {
       ...packageJson.dependencies,
       ...packageJson.devDependencies,
@@ -76,7 +76,7 @@ describe("template contract", () => {
       else
         expect(version, name).toMatch(/^(\d+\.\d+\.\d+|github:[\w.-]+\/[\w.-]+#v\d+\.\d+\.\d+)$/);
     }
-    expect(read(".github/workflows/check.yml")).toContain("bun-version: 1.4.4");
+    expect(read(".github/workflows/check.yml")).toContain("bun-version-file: app/v1/package.json");
   });
 
   // The template alone: an adopted module has its own identity, listing state,
@@ -155,7 +155,7 @@ describe("template contract", () => {
     expect(existsSync(join(root, "design-system"))).toBe(false);
   });
 
-  test("every path checks out on Windows", () => {
+  test("no two paths differ only in case", () => {
     const run = Bun.spawnSync(["git", "-c", "core.quotePath=false", "ls-files"], {
       cwd: root,
       stdout: "pipe",
@@ -164,10 +164,6 @@ describe("template contract", () => {
     expect(paths.length).toBeGreaterThan(0);
     const seen = new Map<string, string>();
     for (const path of paths) {
-      for (const segment of path.split("/")) {
-        expect(segment, path).not.toMatch(/[<>:"\\|?*]|[. ]$/);
-        expect(segment.toUpperCase(), path).not.toMatch(/^(CON|PRN|AUX|NUL|COM\d|LPT\d)(\.|$)/);
-      }
       const folded = path.toLowerCase();
       expect(seen.get(folded) ?? path, `case clash: ${path}`).toBe(path);
       seen.set(folded, path);

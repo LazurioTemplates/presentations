@@ -4,7 +4,7 @@ import { designSystemPinProblems } from "./support/design-system-pin.ts";
 
 // The lock rewrite of tests/adopted-copy.test.ts starts from either form an
 // adopted module may have: the template's github: lock, or a git+ssh lock.
-// Both locks are in the format Bun 1.4.4 writes.
+// Both locks are in the format Bun writes.
 const META =
   '{ "peerDependencies": { "astro": "7.4.5", "react": "19.3.1" }, "optionalPeers": ["astro", "react"] }';
 const lockWith = (dependency: string, entry: string) => `{

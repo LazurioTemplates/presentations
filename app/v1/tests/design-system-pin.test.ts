@@ -3,7 +3,7 @@ import { designSystemPinProblems, parseDesignSystemPin } from "./support/design-
 
 // docs/design-system.md: the template pins the public design system, an
 // adopted module may pin its Organization's own over SSH. Both forms are a
-// released tag with a lock in the format Bun 1.4.4 writes for it.
+// released tag with a lock in the format Bun writes for it.
 const COMMIT = "05bc729581bd1aa1060b73fe8e03b3c38a56dcd3";
 const peers = '{ "peerDependencies": { "astro": "7.4.5", "react": "19.3.1" } }';
 

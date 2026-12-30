@@ -13,7 +13,7 @@ import { IS_TEMPLATE } from "./support/template.ts";
 // identity and pin. The copies link this checkout's installed packages, so
 // they check the module's code and its pin, not another design system's.
 const ORGANIZATION = { organization: "Example-Org", slug: "example-org" };
-// The full commit Bun 1.4.4 records for the tag of a git+ssh dependency.
+// The full commit Bun records for the tag of a git+ssh dependency.
 const ORG_RELEASE = {
   spec: "git+ssh://git@github.com/Example-Org/design-system.git#v2.1.0",
   commit: "0123456789abcdef0123456789abcdef01234567",

@@ -81,10 +81,11 @@ request into the module (the skills above). A new tool goes into
 
 ## Stack
 
-Stack profile `app@2027.04` of Lazurio: Bun 1.4.4, TypeScript 7.0.2, Biome
-2.6.4, Vite 8.3.5, React 19.3.1, `bun test`, `@lazurio/module-kit` v0.7.0.
-Every dependency has an exact version and `bun.lock` is committed. Change
-the stack only through a profile release or a generation change, see
+Stack profile `app@2027.04` of Lazurio: TypeScript 7.0.2, Biome 2.6.4, Vite
+8.3.5, React 19.3.1, `bun test`, `@lazurio/module-kit` v0.7.0. Every
+dependency has an exact version and `bun.lock` is committed. Change the stack
+only through a profile release or a generation change; Bun, pinned in
+`app/v1/package.json`, moves on its own. See
 [docs/extending.md](docs/extending.md).
 
 ## Working on the module

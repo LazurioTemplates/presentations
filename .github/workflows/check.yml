@@ -19,8 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
-      - run: test "$(bun --version)" = "1.4.4"
+          bun-version-file: app/v1/package.json
       - run: bun install --frozen-lockfile
       - run: bun run check
       - run: bun run check:prepared

@@ -5,9 +5,9 @@ unplanned migrations. Only two kinds of stack change exist: a **profile
 release** (tool versions inside one generation) and a **generation change**
 (the data layer). Everything else stays within the pinned stack.
 
-This release follows the stack profile `app@2027.04`
-([Lazurio stack profiles](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app)):
-Bun 1.4.4, TypeScript 7.0.2, Biome 2.6.4, Vite 8.3.5, React 19.3.1 and
+This release follows the stack profile `app@2027.04` ([Lazurio stack
+profiles](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app)):
+TypeScript 7.0.2, Biome 2.6.4, Vite 8.3.5, React 19.3.1 and
 `@lazurio/module-kit` v0.7.0.
 
 Release 2027.04 adds the DEV frame of `@lazurio/module-kit` v0.7.0:
@@ -72,12 +72,16 @@ else.
 
 ## Profile releases
 
-Tool versions (Bun, TypeScript, Biome, Vite, React) change only when a new
-release of the stack profile appears. The template then ships a new release
-with the new pins; an adopted module takes it by merging that release's tag
-(see below). Do not raise major or minor versions on your own between
-profile releases; your module would drift away from the template and later
-merges would conflict.
+Tool versions (TypeScript, Biome, Vite, React) change only when a new release
+of the stack profile appears. The template then ships a new release with the
+new pins; an adopted module takes it by merging that release's tag (see
+below). Do not raise major or minor versions on your own between profile
+releases; your module would drift away from the template and later merges
+would conflict.
+
+Bun moves on its own, not with a profile release: `packageManager` in
+`app/v1/package.json` is its version, with `@types/bun` at the same one, and
+the CI reads it from there.
 
 ## Changing generation
 
